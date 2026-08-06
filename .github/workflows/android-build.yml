@@ -7,6 +7,10 @@ on:
     branches: [ "main", "master" ]
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build Debug APK
@@ -27,7 +31,7 @@ jobs:
 
       - name: Build Debug APK
         env:
-          GRADLE_OPTS: "-Djava.awt.headless=true"
+          GRADLE_OPTS: "-Djava.awt.headless=true -Dorg.gradle.daemon=false"
           JAVA_TOOL_OPTIONS: "-Djava.awt.headless=true"
         run: gradle assembleDebug --no-daemon --stacktrace
 
@@ -37,3 +41,4 @@ jobs:
           name: SillPass-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 7
+
