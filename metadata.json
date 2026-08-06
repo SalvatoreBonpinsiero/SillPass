@@ -1,0 +1,6 @@
+{
+  "name": "SillPass",
+  "description": "Secure password vault manager with password generator, category organization, master PIN security lock, and system Autofill helper.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
